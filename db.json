@@ -1,0 +1,27 @@
+{
+  "students": [
+    {
+      "name": "Khushi Maurya",
+      "fname": "Ram Chandar  Maurya",
+      "mname": "Janki Maurya",
+      "class": "12",
+      "add": "Khalwapur khamaria bhadohi",
+      "num": "08604559247",
+      "dob": "2007-05-09",
+      "gen": "female",
+      "id": "cyyzxyBoHUo"
+    },
+    {
+      "name": "Suhasini Singh",
+      "fname": "Vinod Singh",
+      "mname": "Anjali Singh",
+      "class": "12",
+      "add": "Pakhwaiya Mirzapur",
+      "num": "13456789097",
+      "dob": "2006-02-02",
+      "gen": "female",
+      "id": "7AGoGJcbu2E"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

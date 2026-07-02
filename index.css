@@ -1,0 +1,80 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:40px;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+h1{
+    color:#fff;
+    text-align:center;
+    margin-bottom:30px;
+    font-size:40px;
+    letter-spacing:2px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+
+body>button{
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    margin-bottom:20px;
+}
+
+body>button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 32px rgba(0,0,0,.25);
+}
+
+th{
+    background:rgba(255,255,255,.2);
+    color:#fff;
+    padding:18px;
+    font-size:17px;
+}
+
+td{
+    color:white;
+    text-align:center;
+    padding:15px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+tr:hover{
+    background:rgba(255,255,255,.1);
+}
+
+td button{
+    background:none;
+    color:white;
+    font-size:18px;
+    margin:0 6px;
+}
+
+td button:hover{
+    color:#00d4ff;
+    transform:scale(1.2);
+}

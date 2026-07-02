@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap Icon CDN Link -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <title>Abrray Methods</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        padding: 48px;
+      }
+
+      table,
+      tr,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 6px 12px;
+      }
+
+      button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Students List</h1>
+    <button onclick="gotoNew()">Add Student</button>
+    <table></table>
+
+    <script>
+      const gotoNew = () => {
+        window.location.href = "two.html";
+      };
+
+      function getStudents() {
+        fetch("http://localhost:3000/students")
+          .then((res) => {
+            res
+              .json()
+              .then((data) => {
+                console.log(data);
+
+                renderTable(data);
+              })
+              .catch((err) => {
+                console.log(err);
+                return err;
+              });
+          })
+          .catch((err) => {
+            console.log(err);
+            return err;
+          });
+      }
+
+      function renderTable(students = []) {
+        const studentsTableListEl = document.querySelector("table");
+
+        studentsTableListEl.innerHTML = `<tr>
+      <th>SN</th>
+      <th>Name</th>
+      <th>Father Name</th>
+      <th>Mother Name</th>
+      <th>Class</th>
+      <th>Address</th>
+      <th>Mobile Number</th>
+      <th>DOB</th>
+      <th>Gender</th>
+      <th>Actions</th>
+      </tr>`;
+
+        for (let i = 0; i < students.length; i++) {
+          studentsTableListEl.innerHTML =
+            studentsTableListEl.innerHTML +
+            `<tr>
+        <td>${i + 1}</td>
+        <td>${students[i].name}</td>
+        <td>${students[i].fname}</td>
+        <td>${students[i].mname}</td>
+        <td>${students[i].class}</td>
+          <td>${students[i].add}</td>
+            <td>${students[i].num}</td>
+              <td>${students[i].dob}</td>
+                <td>${students[i].gen}</td>
+
+        <td style="display:flex;gap:12px"><button title="Edit"><i class="bi bi-pencil"></i></button><button title="Delete" onclick="deleteStudent('${students[i].id}')"><i class="bi bi-trash"></i></button></td>
+        </tr>`;
+        }
+      }
+
+      function deleteStudent(id) {
+        console.log(id);
+        students.splice(index, 1);
+
+        fetch(`http://localhost:3000/students/${id}`, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        })
+          .then((res) => {
+            res.json().then((data) => {
+              console.log(data);
+              getStudents();
+              window.location.href = "./index.html";
+            });
+          })
+          .catch((err) => console.log(err));
+
+        // getStudents();
+      }
+
+      window.addEventListener("load", () => {
+        getStudents();
+      });
+    </script>
+  </body>
+</html>
